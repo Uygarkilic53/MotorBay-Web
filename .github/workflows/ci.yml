@@ -1,0 +1,113 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-verify:
+    name: Build, Typecheck & API Smoke Test
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: motorbay
+          POSTGRES_PASSWORD: motorbay_dev_password
+          POSTGRES_DB: motorbay
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U motorbay -d motorbay"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npm run db:generate --workspace=@repo/api
+
+      - name: Build all workspaces
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Typecheck all workspaces
+        run: npm run typecheck
+
+      - name: Apply database migrations
+        run: npx prisma migrate deploy --schema=apps/api/prisma/schema.prisma
+        env:
+          DATABASE_URL: postgresql://motorbay:motorbay_dev_password@localhost:5432/motorbay
+
+      - name: Smoke test API /api/health and /api/docs.json
+        env:
+          API_PORT: "4099"
+          NODE_ENV: test
+          DATABASE_URL: postgresql://motorbay:motorbay_dev_password@localhost:5432/motorbay
+          REDIS_URL: redis://localhost:6379
+          JWT_ACCESS_SECRET: ci_test_access_secret_at_least_32_characters_long
+          JWT_REFRESH_SECRET: ci_test_refresh_secret_at_least_32_characters_long
+        run: |
+          node apps/api/dist/server.js &
+          API_PID=$!
+          trap 'kill "$API_PID" 2>/dev/null || true' EXIT
+
+          for i in $(seq 1 30); do
+            HEALTH="$(curl -fsS http://localhost:4099/api/health 2>/dev/null || true)"
+            if echo "$HEALTH" | grep -q '"status":"ok"'; then
+              echo "Health OK: $HEALTH"
+              DOCS="$(curl -fsS http://localhost:4099/api/docs.json)"
+              echo "$DOCS" | grep -q '"openapi":"3.0.3"'
+              echo "OpenAPI JSON OK"
+              exit 0
+            fi
+            sleep 0.5
+          done
+
+          echo "API health or OpenAPI check failed"
+          exit 1
+
+  validate-docker:
+    name: Validate Docker Compose
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml
+        run: docker compose config --quiet

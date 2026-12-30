@@ -1,0 +1,41 @@
+{
+  "name": "motorbay-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Full-stack automotive marketplace & dealership platform monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev:shared": "npm run dev --workspace=@repo/shared",
+    "dev:api": "npm run dev --workspace=@repo/api",
+    "dev:web": "npm run dev --workspace=@repo/web",
+    "build:shared": "npm run build --workspace=@repo/shared",
+    "build:api": "npm run build --workspace=@repo/api",
+    "build:web": "npm run build --workspace=@repo/web",
+    "build": "npm run build:shared && npm run build:api && npm run build:web",
+    "typecheck": "npm run typecheck --workspace=@repo/shared && npm run typecheck --workspace=@repo/api && npm run typecheck --workspace=@repo/web",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:k6:smoke": "k6 run k6/01-smoke.js",
+    "test:k6:load": "k6 run k6/02-marketplace-load.js",
+    "test:k6:auth": "k6 run k6/03-auth-and-session-load.js",
+    "test:k6:spike": "k6 run k6/04-spike-test.js",
+    "test:k6:ratelimit": "k6 run k6/05-rate-limit-resilience.js",
+    "test:k6:web": "k6 run k6/06-ssr-web-load.js",
+    "up:infra": "docker compose up -d postgres redis",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:dev": "docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build",
+    "docker:dev:down": "docker compose -f docker-compose.yml -f docker-compose.dev.yml down"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "typescript": "^5.8.3"
+  }
+}

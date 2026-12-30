@@ -1,0 +1,37 @@
+services:
+  api:
+    build:
+      target: dev
+    environment:
+      NODE_ENV: development
+      CHOKIDAR_USEPOLLING: "true"
+      CHOKIDAR_INTERVAL: "500"
+    volumes:
+      - ./apps/api/src:/app/apps/api/src
+      - ./apps/api/prisma:/app/apps/api/prisma
+      - ./packages/shared/src:/app/packages/shared/src
+      - shared_dist:/app/packages/shared/dist
+    healthcheck:
+      start_period: 30s
+
+  web:
+    build:
+      target: dev
+    environment:
+      NODE_ENV: development
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+      INTERNAL_API_URL: http://api:4000
+    volumes:
+      - ./apps/web/src:/app/apps/web/src
+      - ./apps/web/public:/app/apps/web/public
+      - ./apps/web/next.config.ts:/app/apps/web/next.config.ts
+      - shared_dist:/app/packages/shared/dist:ro
+      - web_next_cache:/app/apps/web/.next
+    healthcheck:
+      start_period: 45s
+
+volumes:
+  shared_dist:
+  web_next_cache:

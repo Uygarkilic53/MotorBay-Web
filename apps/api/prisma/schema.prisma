@@ -1,0 +1,347 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+enum UserRole {
+  INDIVIDUAL
+  DEALER
+  ADMIN
+}
+
+enum ThemePreference {
+  LIGHT
+  DARK
+}
+
+enum LanguagePreference {
+  EN
+  TR
+}
+
+enum SubscriptionStatus {
+  NONE
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}
+
+enum DealerVerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum FuelType {
+  GASOLINE
+  DIESEL
+  HYBRID
+  ELECTRIC
+  LPG
+}
+
+enum Transmission {
+  MANUAL
+  AUTOMATIC
+  SEMI_AUTOMATIC
+}
+
+enum BodyType {
+  SEDAN
+  HATCHBACK
+  SUV
+  COUPE
+  STATION_WAGON
+  PICKUP
+}
+
+enum ListingStatus {
+  DRAFT
+  PENDING
+  PUBLISHED
+  SOLD
+  EXPIRED
+}
+
+enum PaymentType {
+  LISTING_BOOST
+  LISTING_PUBLISH
+  LISTING_PUBLISH_AND_BOOST
+  DEALER_SUBSCRIPTION
+  INDIVIDUAL_SUBSCRIPTION
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+enum NotificationType {
+  LISTING_SUBMITTED
+  LISTING_APPROVED
+  LISTING_REJECTED
+  LISTING_DELETED
+  LISTING_CANCELLED
+  LISTING_EXPIRED
+  LISTING_BOOST_EXPIRED
+  LISTING_BOOSTED
+  SUBSCRIPTION_RENEWAL_REMINDER
+  SUBSCRIPTION_RENEWED
+  SUBSCRIPTION_CANCELLED
+  SUBSCRIPTION_PAYMENT_FAILED
+  SUBSCRIPTION_EXPIRED
+  DEALER_UPGRADED
+  DEALER_APPROVED
+  DEALER_REJECTED
+  DEALER_VERIFICATION_REVOKED
+}
+
+model User {
+  id                            String             @id @default(uuid()) @db.Uuid
+  email                         String             @unique @db.VarChar(255)
+  passwordHash                  String             @map("password_hash")
+  fullName                      String             @map("full_name") @db.VarChar(100)
+  phone                         String?            @db.VarChar(20)
+  role                          UserRole           @default(INDIVIDUAL)
+  themePreference               ThemePreference    @default(LIGHT) @map("theme_preference")
+  languagePreference            LanguagePreference @default(EN) @map("language_preference")
+  isActive                      Boolean            @default(true) @map("is_active")
+  stripeCustomerId              String?            @unique @map("stripe_customer_id")
+  stripeSubscriptionId          String?            @unique @map("stripe_subscription_id")
+  subscriptionStatus            SubscriptionStatus @default(NONE) @map("subscription_status")
+  subscriptionEndsAt            DateTime?          @map("subscription_ends_at")
+  subscriptionCancelAtPeriodEnd Boolean            @default(false) @map("subscription_cancel_at_period_end")
+  subscriptionReminderSentFor   DateTime?          @map("subscription_reminder_sent_for")
+  createdAt                     DateTime           @default(now()) @map("created_at")
+  updatedAt                     DateTime           @updatedAt @map("updated_at")
+
+  dealerProfile  DealerProfile?
+  listings       Listing[]
+  payments       Payment[]
+  adminAuditLogs AdminAuditLog[] @relation("AdminAuditLogs")
+  notifications  Notification[]
+
+  @@index([subscriptionStatus, subscriptionEndsAt])
+  @@map("users")
+}
+
+model DealerProfile {
+  id                 String             @id @default(uuid()) @db.Uuid
+  userId             String             @unique @map("user_id") @db.Uuid
+  companyName        String             @map("company_name") @db.VarChar(120)
+  slug               String             @unique
+  taxNumber          String             @unique @map("tax_number") @db.VarChar(20)
+  logoUrl            String?            @map("logo_url")
+  city               String             @db.VarChar(60)
+  district           String             @db.VarChar(60)
+  address            String             @db.VarChar(300)
+  isVerified         Boolean                  @default(false) @map("is_verified")
+  verificationStatus DealerVerificationStatus @default(PENDING) @map("verification_status")
+  rejectionReason    String?                  @map("rejection_reason") @db.Text
+  stripeCustomerId   String?                  @unique @map("stripe_customer_id")
+  subscriptionStatus SubscriptionStatus       @default(NONE) @map("subscription_status")
+  subscriptionEndsAt DateTime?                @map("subscription_ends_at")
+  createdAt          DateTime                 @default(now()) @map("created_at")
+  updatedAt          DateTime                 @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([verificationStatus])
+  @@map("dealer_profiles")
+}
+
+model Brand {
+  id             String  @id @default(uuid()) @db.Uuid
+  name           String  @unique @db.VarChar(80)
+  slug           String  @unique
+  logoUrl        String? @map("logo_url")
+  externalSource String? @map("external_source")
+  externalId     String? @map("external_id")
+
+  models   Model[]
+  listings Listing[]
+
+  @@unique([externalSource, externalId])
+  @@map("brands")
+}
+
+model Model {
+  id             String  @id @default(uuid()) @db.Uuid
+  brandId        String  @map("brand_id") @db.Uuid
+  name           String  @db.VarChar(80)
+  slug           String
+  externalSource String? @map("external_source")
+  externalId     String? @map("external_id")
+
+  brand    Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  trims    Trim[]
+  listings Listing[]
+
+  @@unique([brandId, slug])
+  @@unique([brandId, externalSource, externalId])
+  @@map("models")
+}
+
+model Trim {
+  id                  String        @id @default(uuid()) @db.Uuid
+  modelId             String        @map("model_id") @db.Uuid
+  name                String        @db.VarChar(100)
+  slug                String
+  externalSource      String?       @map("external_source")
+  externalId          String?       @map("external_id")
+  defaultFuelType     FuelType?     @map("default_fuel_type")
+  defaultTransmission Transmission? @map("default_transmission")
+  defaultBodyType     BodyType?     @map("default_body_type")
+  yearFrom            Int?          @map("year_from")
+  yearTo              Int?          @map("year_to")
+
+  model    Model     @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  listings Listing[]
+
+  @@unique([modelId, slug])
+  @@unique([modelId, externalSource, externalId])
+  @@map("trims")
+}
+
+model Listing {
+  id            String        @id @default(uuid()) @db.Uuid
+  sellerId      String        @map("seller_id") @db.Uuid
+  brandId       String        @map("brand_id") @db.Uuid
+  modelId       String        @map("model_id") @db.Uuid
+  trimId        String?       @map("trim_id") @db.Uuid
+  title         String        @db.VarChar(160)
+  slug          String        @unique
+  description   String        @db.Text
+  price         Decimal       @db.Decimal(12, 2)
+  currency      String        @default("TRY") @db.VarChar(3)
+  year          Int
+  mileage       Int
+  fuelType      FuelType      @map("fuel_type")
+  transmission  Transmission
+  bodyType      BodyType      @map("body_type")
+  color         String        @db.VarChar(50)
+  city          String        @db.VarChar(60)
+  district      String        @db.VarChar(60)
+  features      Json          @default("{}") @db.JsonB
+  damageReport  Json          @default("{}") @map("damage_report") @db.JsonB
+  status                    ListingStatus @default(DRAFT)
+  rejectionReason           String?       @map("rejection_reason") @db.Text
+  publishedAt               DateTime?     @map("published_at")
+  expiresAt                 DateTime?     @map("expires_at")
+  pendingFeaturedBoost      Boolean       @default(false) @map("pending_featured_boost")
+  activeSubmissionPaymentId String?       @map("active_submission_payment_id") @db.Uuid
+  isFeatured                Boolean       @default(false) @map("is_featured")
+  featuredUntil             DateTime?     @map("featured_until")
+  viewsCount                Int           @default(0) @map("views_count")
+  createdAt                 DateTime      @default(now()) @map("created_at")
+  updatedAt                 DateTime      @updatedAt @map("updated_at")
+
+  seller    User              @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  brand     Brand             @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  model     Model             @relation(fields: [modelId], references: [id], onDelete: Restrict)
+  trim      Trim?             @relation(fields: [trimId], references: [id], onDelete: SetNull)
+  images    ListingImage[]
+  payments  Payment[]
+  embedding ListingEmbedding?
+
+  @@index([status, brandId, modelId, price])
+  @@index([status, year, mileage])
+  @@index([status, isFeatured, createdAt(sort: Desc)])
+  @@index([status, expiresAt])
+  @@index([isFeatured, featuredUntil])
+  @@index([city, status])
+  @@index([sellerId])
+  @@map("listings")
+}
+
+model ListingImage {
+  id           String  @id @default(uuid()) @db.Uuid
+  listingId    String  @map("listing_id") @db.Uuid
+  url          String
+  publicId     String? @map("public_id")
+  displayOrder Int     @default(0) @map("display_order")
+  isCover      Boolean @default(false) @map("is_cover")
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@index([listingId, displayOrder])
+  @@map("listing_images")
+}
+
+model Payment {
+  id                     String        @id @default(uuid()) @db.Uuid
+  userId                 String        @map("user_id") @db.Uuid
+  listingId              String?       @map("listing_id") @db.Uuid
+  stripePaymentIntentId  String        @unique @map("stripe_payment_intent_id")
+  stripePaymentIntentRef String?       @map("stripe_payment_intent_ref")
+  stripeRefundId         String?       @map("stripe_refund_id")
+  refundedAt             DateTime?     @map("refunded_at")
+  amount                 Decimal       @db.Decimal(10, 2)
+  currency               String        @default("TRY")
+  type                   PaymentType
+  status                 PaymentStatus @default(PENDING)
+  createdAt              DateTime      @default(now()) @map("created_at")
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  listing Listing? @relation(fields: [listingId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([listingId])
+  @@map("payments")
+}
+
+model ListingEmbedding {
+  id        String                      @id @default(uuid()) @db.Uuid
+  listingId String                      @unique @map("listing_id") @db.Uuid
+  content   String                      @db.Text
+  embedding Unsupported("vector(768)")?
+  updatedAt DateTime                    @updatedAt @map("updated_at")
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@map("listing_embeddings")
+}
+
+model AdminAuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  adminId    String   @map("admin_id") @db.Uuid
+  action     String
+  targetType String   @map("target_type")
+  targetId   String   @map("target_id")
+  metadata   Json?    @db.JsonB
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  admin User @relation("AdminAuditLogs", fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt(sort: Desc)])
+  @@index([targetType, targetId])
+  @@index([adminId])
+  @@map("admin_audit_logs")
+}
+
+model Notification {
+  id        String           @id @default(uuid()) @db.Uuid
+  userId    String           @map("user_id") @db.Uuid
+  type      NotificationType
+  title     String
+  message   String           @db.Text
+  actionUrl String?          @map("action_url")
+  metadata  Json?            @db.JsonB
+  isRead    Boolean          @default(false) @map("is_read")
+  readAt    DateTime?        @map("read_at")
+  createdAt DateTime         @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt(sort: Desc)])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("notifications")
+}

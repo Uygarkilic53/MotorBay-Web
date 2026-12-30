@@ -1,0 +1,919 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes mb-spinner-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mb-spinner-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.94;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+@keyframes mb-auth-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mb-spinner-orbit {
+  animation: mb-spinner-orbit 0.95s linear infinite;
+  transform-origin: center;
+}
+
+.mb-spinner-breathe {
+  animation: mb-spinner-breathe 1.9s ease-in-out infinite;
+}
+
+.mb-auth-enter {
+  animation: mb-auth-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mb-nav-sheet-enter {
+  from {
+    opacity: 0.96;
+    transform: translateY(-5px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mb-drawer-left-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes mb-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mb-nav-sheet-enter {
+  animation: mb-nav-sheet-enter 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mb-drawer-left-enter {
+  animation: mb-drawer-left-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mb-backdrop-enter {
+  animation: mb-backdrop-enter 0.18s ease-out both;
+}
+
+/* MotorBay AI Situational Mascot Animations */
+@keyframes mb-mascot-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes mb-mascot-listen {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-3deg) scale(1.03);
+  }
+  50% {
+    transform: translateY(-1.5px) rotate(3deg) scale(1.05);
+  }
+}
+
+@keyframes mb-mascot-cheer {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  30% {
+    transform: translateY(-4.5px) scale(1.08);
+  }
+  55% {
+    transform: translateY(0px) scale(0.97);
+  }
+  78% {
+    transform: translateY(-2.5px) scale(1.04);
+  }
+}
+
+@keyframes mb-mascot-cooldown {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(1.5px) rotate(-2.5deg);
+  }
+}
+
+@keyframes mb-mascot-blink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes mb-mascot-eye-track {
+  0%,
+  100% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes mb-mascot-scan {
+  0%,
+  100% {
+    transform: translateX(-7px);
+  }
+  50% {
+    transform: translateX(7px);
+  }
+}
+
+@keyframes mb-mascot-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mb-mascot-wave {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes mb-mascot-sparkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.65) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+
+@keyframes mb-mascot-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(3px) scale(0.7);
+  }
+  45% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-5px) scale(1.15);
+  }
+}
+
+.mb-mascot-float {
+  animation: mb-mascot-float 2.8s ease-in-out infinite;
+}
+
+.mb-mascot-listen {
+  animation: mb-mascot-listen 1.1s ease-in-out infinite;
+}
+
+.mb-mascot-cheer {
+  animation: mb-mascot-cheer 0.95s ease-in-out infinite;
+}
+
+.mb-mascot-cooldown {
+  animation: mb-mascot-cooldown 2.4s ease-in-out infinite;
+}
+
+.mb-mascot-blink {
+  animation: mb-mascot-blink 4.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mb-mascot-eye-track {
+  animation: mb-mascot-eye-track 1.2s ease-in-out infinite;
+}
+
+.mb-mascot-scan {
+  animation: mb-mascot-scan 1.15s ease-in-out infinite;
+}
+
+.mb-mascot-orbit {
+  animation: mb-mascot-orbit 1.4s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mb-mascot-wave {
+  animation: mb-mascot-wave 0.9s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mb-mascot-sparkle {
+  animation: mb-mascot-sparkle 1.1s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mb-mascot-steam {
+  animation: mb-mascot-steam 1.8s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes mb-mascot-sprint {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(9deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(14deg);
+  }
+}
+
+@keyframes mb-mascot-peek {
+  0%,
+  100% {
+    transform: translateX(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateX(-2px) rotate(-8deg);
+  }
+}
+
+.mb-mascot-sprint {
+  animation: mb-mascot-sprint 0.22s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mb-mascot-peek {
+  animation: mb-mascot-peek 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ==========================================================================
+   MotorBay Assistant Launcher — Run-to-Hide & Two-Handed Corner-Peek Rig
+   ========================================================================== */
+
+/* 1. Pill collapse into mascot slot center (22px, 50%) on Hide */
+@keyframes mb-pill-collapse {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  32% {
+    opacity: 0.94;
+    transform: scale(1.03, 0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.54, 0.72);
+  }
+}
+
+/* 2. Pill cross-fade & smooth unfurl back to normal state on Show */
+@keyframes mb-pill-reveal {
+  0%,
+  64% {
+    opacity: 0;
+    transform: scale(0.84, 0.9);
+  }
+  84% {
+    opacity: 0.9;
+    transform: scale(1.012, 1.006);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 3. Full-body Runner trajectory: detaches from pill slot, runs right across --mb-run-dx, ducks behind corner */
+@keyframes mb-runner-to-corner {
+  0% {
+    transform: translate3d(calc(-1 * var(--mb-run-dx, 224px)), -7px, 0)
+      scale(0.6) rotate(0deg);
+    opacity: 0.55;
+  }
+  12% {
+    /* Surprised anticipation hop out of the collapsing pill */
+    transform: translate3d(calc(-1 * var(--mb-run-dx, 224px) - 5px), -14px, 0)
+      scale(1.03, 0.95) rotate(-6deg);
+    opacity: 1;
+  }
+  22% {
+    transform: translate3d(calc(-0.92 * var(--mb-run-dx, 224px)), 0px, 0)
+      scale(0.98, 1.02) rotate(3deg);
+    opacity: 1;
+  }
+  38% {
+    transform: translate3d(calc(-0.64 * var(--mb-run-dx, 224px)), -6px, 0)
+      scale(1.01) rotate(4deg);
+    opacity: 1;
+  }
+  54% {
+    transform: translate3d(calc(-0.36 * var(--mb-run-dx, 224px)), 0px, 0)
+      scale(1.02, 0.97) rotate(3deg);
+    opacity: 1;
+  }
+  70% {
+    transform: translate3d(calc(-0.1 * var(--mb-run-dx, 224px)), -5px, 0)
+      scale(1) rotate(4deg);
+    opacity: 1;
+  }
+  82% {
+    /* Brakes right above bottom-right hiding corner */
+    transform: translate3d(1px, -2px, 0) scale(0.98, 1.03) rotate(1deg);
+    opacity: 1;
+  }
+  100% {
+    /* Dives cleanly below bottom screen edge so hands + peeking head can pop up */
+    transform: translate3d(0px, 56px, 0) scale(0.94, 1.04) rotate(6deg);
+    opacity: 1;
+  }
+}
+
+/* 4. Full-body Runner return trajectory: vaults up from hiding corner, trots left, fades into normal avatar */
+@keyframes mb-runner-from-corner {
+  0% {
+    transform: translate3d(0px, 46px, 0) scale(0.94, 0.92) rotate(0deg);
+    opacity: 1;
+  }
+  15% {
+    /* Vaults up out of hiding corner */
+    transform: translate3d(-6px, -10px, 0) scale(0.97, 1.05) rotate(-4deg);
+    opacity: 1;
+  }
+  26% {
+    transform: translate3d(calc(-0.14 * var(--mb-run-dx, 224px)), 0px, 0)
+      scale(1.02, 0.97) rotate(-3deg);
+    opacity: 1;
+  }
+  42% {
+    transform: translate3d(calc(-0.42 * var(--mb-run-dx, 224px)), -6px, 0)
+      scale(1) rotate(-4deg);
+    opacity: 1;
+  }
+  58% {
+    transform: translate3d(calc(-0.7 * var(--mb-run-dx, 224px)), 0px, 0)
+      scale(1.02, 0.98) rotate(-3deg);
+    opacity: 1;
+  }
+  72% {
+    /* Arrives back at avatar slot & starts smooth settle */
+    transform: translate3d(calc(-0.96 * var(--mb-run-dx, 224px)), -8px, 0)
+      scale(0.88) rotate(-1deg);
+    opacity: 0.95;
+  }
+  86% {
+    transform: translate3d(calc(-1 * var(--mb-run-dx, 224px)), -7px, 0)
+      scale(0.68) rotate(0deg);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(calc(-1 * var(--mb-run-dx, 224px)), -7px, 0)
+      scale(0.6) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+/* 5. Articulated Runner Stride & Limb Cycles */
+@keyframes mb-runner-rig-bob {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0px) rotate(9deg);
+  }
+  25%,
+  75% {
+    transform: translateY(-4px) rotate(12.5deg);
+  }
+}
+
+@keyframes mb-runner-head-nod {
+  0%,
+  50%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+  25%,
+  75% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes mb-runner-eyes-dart {
+  0%,
+  100% {
+    transform: translateX(0.6px);
+  }
+  50% {
+    transform: translateX(1.8px) translateY(-0.4px);
+  }
+}
+
+@keyframes mb-runner-arm-front-pump {
+  0%,
+  100% {
+    transform: rotate(44deg);
+  }
+  50% {
+    transform: rotate(-42deg);
+  }
+}
+
+@keyframes mb-runner-arm-back-pump {
+  0%,
+  100% {
+    transform: rotate(-40deg);
+  }
+  50% {
+    transform: rotate(42deg);
+  }
+}
+
+@keyframes mb-runner-leg-front-stride {
+  0%,
+  100% {
+    transform: translateY(-1px) rotate(-42deg);
+  }
+  25% {
+    transform: translateY(1px) rotate(3deg);
+  }
+  50% {
+    transform: translateY(-0.8px) rotate(44deg);
+  }
+  75% {
+    transform: translateY(-4.5px) rotate(-8deg);
+  }
+}
+
+@keyframes mb-runner-foot-front-flick {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  25% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+  75% {
+    transform: rotate(24deg);
+  }
+}
+
+@keyframes mb-runner-leg-back-stride {
+  0%,
+  100% {
+    transform: translateY(-0.8px) rotate(44deg);
+  }
+  25% {
+    transform: translateY(-4.5px) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-1px) rotate(-42deg);
+  }
+  75% {
+    transform: translateY(1px) rotate(3deg);
+  }
+}
+
+@keyframes mb-runner-foot-back-flick {
+  0%,
+  100% {
+    transform: rotate(16deg);
+  }
+  25% {
+    transform: rotate(24deg);
+  }
+  50% {
+    transform: rotate(-12deg);
+  }
+  75% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes mb-runner-shadow-pulse {
+  0%,
+  50%,
+  100% {
+    transform: scaleX(1.04);
+    opacity: 0.26;
+  }
+  25%,
+  75% {
+    transform: scaleX(0.84);
+    opacity: 0.14;
+  }
+}
+
+@keyframes mb-runner-puff-kick {
+  0% {
+    opacity: 0;
+    transform: translate(3px, 1px) scale(0.45);
+  }
+  28% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-15px, -5px) scale(1.22);
+  }
+}
+
+@keyframes mb-runner-speedline-flash {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateX(3px) scaleX(0.75);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateX(-4px) scaleX(1.1);
+  }
+}
+
+/* 6. Corner-Hiding Two-Handed Peek Keyframes */
+@keyframes mb-peek-hand-pop {
+  0% {
+    transform: translateY(16px);
+  }
+  72% {
+    transform: translateY(-1.6px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes mb-peek-head-rise {
+  0% {
+    transform: translateY(50px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes mb-peek-breathe {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes mb-peek-glance {
+  0%,
+  26% {
+    transform: translateX(0px);
+  }
+  35%,
+  52% {
+    transform: translateX(-3.8px);
+  }
+  61%,
+  80% {
+    transform: translateX(0px);
+  }
+  87%,
+  93% {
+    transform: translateX(-2.1px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes mb-peek-blink {
+  0%,
+  41%,
+  45%,
+  88%,
+  91%,
+  94%,
+  97%,
+  100% {
+    transform: scaleY(1);
+  }
+  43%,
+  89.5%,
+  95.5% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes mb-reduced-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes mb-reduced-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mb-launcher-pill-hiding {
+  transform-origin: 22px 50%;
+  animation: mb-pill-collapse 0.2s cubic-bezier(0.32, 0, 0.67, 0) forwards;
+  pointer-events: none;
+}
+
+.mb-launcher-pill-showing {
+  transform-origin: 22px 50%;
+  animation: mb-pill-reveal 0.96s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mb-launcher-runner {
+  transform-origin: 50% 36%;
+  will-change: transform, opacity;
+}
+
+.mb-runner-to-corner {
+  animation: mb-runner-to-corner 0.84s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+}
+
+.mb-runner-from-corner {
+  animation: mb-runner-from-corner 0.94s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mb-runner-rig {
+  transform-box: view-box;
+  transform-origin: 52px 58px;
+  animation: mb-runner-rig-bob 0.32s ease-in-out infinite;
+}
+
+.mb-runner-head {
+  transform-box: view-box;
+  transform-origin: 51.5px 48px;
+  animation: mb-runner-head-nod 0.32s ease-in-out infinite;
+}
+
+.mb-runner-eyes {
+  animation: mb-runner-eyes-dart 0.42s ease-in-out infinite;
+}
+
+.mb-runner-arm-front {
+  transform-box: view-box;
+  transform-origin: 46.5px 52.5px;
+  animation: mb-runner-arm-front-pump 0.32s ease-in-out infinite;
+}
+
+.mb-runner-arm-back {
+  transform-box: view-box;
+  transform-origin: 55px 51.5px;
+  animation: mb-runner-arm-back-pump 0.32s ease-in-out infinite;
+}
+
+.mb-runner-leg-front {
+  transform-box: view-box;
+  transform-origin: 48.5px 64.5px;
+  animation: mb-runner-leg-front-stride 0.32s linear infinite;
+}
+
+.mb-runner-foot-front {
+  transform-box: view-box;
+  transform-origin: 48.2px 76.5px;
+  animation: mb-runner-foot-front-flick 0.32s linear infinite;
+}
+
+.mb-runner-leg-back {
+  transform-box: view-box;
+  transform-origin: 53px 64px;
+  animation: mb-runner-leg-back-stride 0.32s linear infinite;
+}
+
+.mb-runner-foot-back {
+  transform-box: view-box;
+  transform-origin: 52.5px 76px;
+  animation: mb-runner-foot-back-flick 0.32s linear infinite;
+}
+
+.mb-runner-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mb-runner-shadow-pulse 0.32s ease-in-out infinite;
+}
+
+.mb-runner-puff-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mb-runner-puff-kick 0.32s ease-out infinite;
+}
+
+.mb-runner-puff-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mb-runner-puff-kick 0.32s ease-out 0.11s infinite;
+}
+
+.mb-runner-puff-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mb-runner-puff-kick 0.32s ease-out 0.22s infinite;
+}
+
+.mb-runner-speedline {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: mb-runner-speedline-flash 0.26s ease-in-out infinite;
+}
+
+.mb-runner-core {
+  animation: mb-spinner-breathe 0.68s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mb-peek-hand-enter-left {
+  animation: mb-peek-hand-pop 0.18s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+}
+
+.mb-peek-hand-enter-right {
+  animation: mb-peek-hand-pop 0.18s cubic-bezier(0.22, 1, 0.36, 1) 0.03s both;
+}
+
+.mb-peek-head-enter {
+  animation: mb-peek-head-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.mb-peek-head-breathe {
+  animation: mb-peek-breathe 3.2s ease-in-out infinite;
+}
+
+.mb-peek-head-hover {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mb-peek-hand-grip {
+  transform-box: view-box;
+  transform-origin: 58px 62px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mb-peek-eye-glance {
+  animation: mb-peek-glance 6.4s ease-in-out infinite;
+}
+
+.mb-peek-eye-curious {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mb-peek-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mb-peek-blink 7.2s ease-in-out infinite;
+}
+
+.group:hover .mb-peek-head-hover,
+.group:focus-visible .mb-peek-head-hover,
+.mb-peek-root:hover .mb-peek-head-hover {
+  transform: translateY(-4.8px);
+}
+
+.group:hover .mb-peek-eye-curious,
+.group:focus-visible .mb-peek-eye-curious,
+.mb-peek-root:hover .mb-peek-eye-curious {
+  transform: scale(1.12);
+}
+
+.group:hover .mb-peek-hand-grip,
+.group:focus-visible .mb-peek-hand-grip,
+.mb-peek-root:hover .mb-peek-hand-grip {
+  transform: scaleY(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-spinner-orbit {
+    animation-duration: 3.5s;
+  }
+
+  .mb-launcher-runner {
+    display: none !important;
+  }
+
+  .mb-launcher-pill-hiding {
+    animation: mb-reduced-fade-out 0.16s ease-out forwards;
+  }
+
+  .mb-launcher-pill-showing {
+    animation: mb-reduced-fade-in 0.18s ease-out both;
+  }
+
+  .mb-spinner-breathe,
+  .mb-auth-enter,
+  .mb-nav-sheet-enter,
+  .mb-drawer-left-enter,
+  .mb-backdrop-enter,
+  .mb-mascot-float,
+  .mb-mascot-listen,
+  .mb-mascot-cheer,
+  .mb-mascot-cooldown,
+  .mb-mascot-blink,
+  .mb-mascot-eye-track,
+  .mb-mascot-scan,
+  .mb-mascot-orbit,
+  .mb-mascot-wave,
+  .mb-mascot-sparkle,
+  .mb-mascot-steam,
+  .mb-mascot-sprint,
+  .mb-mascot-peek,
+  .mb-runner-rig,
+  .mb-runner-head,
+  .mb-runner-eyes,
+  .mb-runner-arm-front,
+  .mb-runner-arm-back,
+  .mb-runner-leg-front,
+  .mb-runner-foot-front,
+  .mb-runner-leg-back,
+  .mb-runner-foot-back,
+  .mb-runner-shadow,
+  .mb-runner-puff-1,
+  .mb-runner-puff-2,
+  .mb-runner-puff-3,
+  .mb-runner-speedline,
+  .mb-runner-core,
+  .mb-peek-hand-enter-left,
+  .mb-peek-hand-enter-right,
+  .mb-peek-head-enter,
+  .mb-peek-head-breathe,
+  .mb-peek-eye-glance,
+  .mb-peek-eye-blink {
+    animation: none;
+  }
+}

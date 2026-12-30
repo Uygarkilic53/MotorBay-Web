@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+dist-seed/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Testing, load tests & coverage
+coverage/
+playwright-report/
+test-results/
+playwright/.cache/
+.playwright-mcp/
+k6-results/
+*.k6.json
+tmp/
+
+# Local & AI agent artifacts
+.agents/
+skills-lock.json
+AGENTS.md
+**/AGENTS.md
+log.txt
+/docs/
+*.local

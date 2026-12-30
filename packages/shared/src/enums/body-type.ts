@@ -1,0 +1,8 @@
+export enum BodyType {
+  SEDAN = "SEDAN",
+  HATCHBACK = "HATCHBACK",
+  SUV = "SUV",
+  COUPE = "COUPE",
+  STATION_WAGON = "STATION_WAGON",
+  PICKUP = "PICKUP",
+}
